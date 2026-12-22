@@ -1,0 +1,10 @@
+# Force www to non-www (optional, update with your actual domain)
+# https://www.nexmill.in/* https://nexmill.in/:splat 301
+
+# Block common attack paths
+/wp-admin/* /index.html 404
+/wp-login.php /index.html 404
+/.env /index.html 404
+/admin/* /index.html 404
+/phpmyadmin/* /index.html 404
+/.git/* /index.html 404

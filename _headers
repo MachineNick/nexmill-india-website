@@ -1,0 +1,21 @@
+/*
+  # Prevent clickjacking - site cannot be embedded in iframes
+  X-Frame-Options: DENY
+
+  # Stop browser from guessing content type
+  X-Content-Type-Options: nosniff
+
+  # Block XSS attacks in older browsers
+  X-XSS-Protection: 1; mode=block
+
+  # Control how much referrer info is sent
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Restrict browser features (camera, mic, location etc.)
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+  # Force HTTPS always (1 year)
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+  # Content Security Policy - only allow resources from trusted sources
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io
